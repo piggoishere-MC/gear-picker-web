@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gaming Gear Picker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-title">GAMING GEAR PICKER</span>
+    <span class="brand-sub">POWERED BY GEMINI</span>
+  </div>
+  <div class="header-controls">
+    <select id="themeSelect" class="chip-select"></select>
+    <label class="switch">
+      <input type="checkbox" id="lightModeToggle" />
+      <span>LIGHT MODE</span>
+    </label>
+  </div>
+</header>
+<div id="accentStrip" class="accent-strip"></div>
+
+<main class="app-main">
+  <nav class="tabs">
+    <button class="tab-btn active" data-kind="mouse">MICE</button>
+    <button class="tab-btn" data-kind="keyboard">KEYBOARDS</button>
+  </nav>
+
+  <div class="panels">
+    <!-- Left: spec builder (rendered by JS from FIELD_CONFIG) -->
+    <section class="card spec-panel">
+      <h2 id="specTitle">MOUSE PICKER</h2>
+      <div class="card core-card">
+        <h3>CORE DETAILS</h3>
+        <div id="coreFields"></div>
+      </div>
+      <div id="advancedFields"></div>
+      <div class="card">
+        <h3>OTHER SPECIFICATIONS</h3>
+        <textarea id="otherSpec" placeholder="Anything else we should know..."></textarea>
+      </div>
+      <div class="action-row">
+        <button id="recommendBtn" class="btn-primary">GET RECOMMENDATIONS</button>
+        <button id="resetBtn" class="btn-outline">RESET</button>
+      </div>
+      <button id="loadMoreBtn" class="btn-outline full-width">LOAD 5 MORE ALTERNATIVES</button>
+    </section>
+
+    <!-- Right: results + wishlist -->
+    <section class="card results-panel">
+      <div class="results-header">
+        <h2>RECOMMENDATIONS</h2>
+        <button id="copyBtn" class="btn-outline small">COPY</button>
+      </div>
+      <div id="resultsList" class="results-list">
+        <p class="placeholder">Fill out your spec on the left, then hit "Get Recommendations."</p>
+      </div>
+
+      <div class="quick-add-row">
+        <input id="quickAddInput" type="text" placeholder="Or type any other name to add to wishlist..." />
+        <button id="quickAddBtn" class="btn-primary small">ADD</button>
+      </div>
+
+      <div class="card wishlist-card">
+        <div class="wishlist-header">
+          <h3>WISHLIST</h3>
+          <button id="exportBtn" class="btn-outline small">EXPORT .TXT</button>
+        </div>
+        <div id="wishlistItems" class="wishlist-items"></div>
+        <div class="quick-add-row">
+          <input id="wishlistInput" type="text" placeholder="Name to add..." />
+          <button id="wishlistAddBtn" class="btn-primary small">ADD</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p id="statusBar" class="status-bar">READY.</p>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
