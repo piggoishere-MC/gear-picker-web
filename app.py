@@ -130,7 +130,9 @@ def spec_to_list(kind, spec):
 @app.route("/")
 def index():
     return render_template("index.html")
-
+@app.route("/ads.txt")
+def ads_txt():
+    return "google.com, pub-2178847044226846, DIRECT, f08c47fec0942fa0", 200, {"Content-Type": "text/plain"}
 
 @app.route("/api/recommend", methods=["POST"])
 def recommend():
